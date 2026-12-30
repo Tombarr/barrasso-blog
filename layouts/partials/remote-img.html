@@ -3,7 +3,9 @@
 {{- $width := .width | default "16" -}}
 {{- $height := .height | default "16" -}}
 {{- $alt := .alt | default "favicon" -}}
-{{- with resources.GetRemote $url -}}
+{{- $r := try (resources.GetRemote $url) -}}
+{{- with $r.Err -}}{{ warnf "remote-img: %s" . }}{{- end -}}
+{{- with $r.Value -}}
   <img
     src="{{ .RelPermalink }}"
     alt="{{ $alt }}"
